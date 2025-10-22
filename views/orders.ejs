@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Order Your Pizza</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body>
+    <h1>Order your original pizzas!</h1>
+    <img alt="Pizza" src="../pizza.png" />
+    <div style="margin-top: 100px; margin-bottom: 30px; text-align: center; ">
+        <form method="POST" action="/orders">
+            <h3>Your pizzas in this order</h3>
+            <a href="/design" id="another">Design another pizza</a><br />
+
+            <ul>
+                <% pizzas.forEach(pizza=> { %>
+                    <li>
+                        <%= pizza.name %>
+                    </li>
+                    <% }); %>
+            </ul>
+            <% if (errors && Object.keys(errors).length> 0) { %>
+                <div class="validationError">
+                    Please correct the problems below and resubmit.
+                </div>
+                <% } %>
+                    <h3>Deliver my pizzas to...</h3>
+
+                    <label for="deliveryName">Name: </label>
+                    <input type="text" name="deliveryName" id="deliveryName"
+                        value="<%= pizzaOrder?.deliveryName || '' %>" />
+                    <% if (errors && errors.deliveryName) { %>
+                        <div class="validationError">
+                            <%= errors.deliveryName %>
+                        </div>
+                        <% } %>
+                            <label for="deliveryStreet">Street address: </label>
+                            <input type="text" name="deliveryStreet" id="deliveryStreet"
+                                value="<%= pizzaOrder?.deliveryStreet || '' %>" />
+                            <% if (errors && errors.deliveryStreet) { %>
+                                <div class="validationError">
+                                    <%= errors.deliveryStreet %>
+                                </div>
+                                <% } %>
+                                    <label for="deliveryCity">City: </label>
+                                    <input type="text" name="deliveryCity" id="deliveryCity"
+                                        value="<%= pizzaOrder?.deliveryCity || '' %>" />
+                                    <% if (errors && errors.deliveryCity) { %>
+                                        <div class="validationError">
+                                            <%= errors.deliveryCity %>
+                                        </div>
+                                        <% } %>
+                                            <label for="deliveryName">State: </label>
+                                            <input type="text" name="deliveryState" id="deliveryState"
+                                                value="<%= pizzaOrder?.deliveryState || '' %>" />
+                                            <% if (errors && errors.deliveryState) { %>
+                                                <div class="validationError">
+                                                    <%= errors.deliveryState %>
+                                                </div>
+                                                <% } %>
+                                                    <label for="deliveryZip">Zip code: </label>
+                                                    <input type="text" name="deliveryZip" id="deliveryZip"
+                                                        value="<%= pizzaOrder?.deliveryZip || '' %>" />
+                                                    <% if (errors && errors.deliveryZip) { %>
+                                                        <div class="validationError">
+                                                            <%= errors.deliveryZip %>
+                                                        </div>
+                                                        <% } %>
+
+                                                            <h3>Here is how I'm gonna pay...</h3>
+                                                            <label for="ccNumber">Credit Card no.: </label>
+                                                            <input type="text" name="ccNumber" id="ccNumber"
+                                                                value="<%= pizzaOrder?.ccNumber || '' %>" />
+                                                            <% if (errors && errors.ccNumber) { %>
+                                                                <div class="validationError">
+                                                                    <%= errors.ccNumber %>
+                                                                </div>
+                                                                <% } %>
+                                                                    <label for="ccExpiration">Expiration: </label>
+                                                                    <input type="text" name="ccExpiration"
+                                                                        id="ccExpiration"
+                                                                        value="<%= pizzaOrder?.ccExpiration || '' %>" />
+                                                                    <% if (errors && errors.ccExpiration) { %>
+                                                                        <div class="validationError">
+                                                                            <%= errors.ccExpiration %>
+                                                                        </div>
+                                                                        <% } %>
+                                                                            <label for="ccCVV">CVV: </label>
+                                                                            <input type="text" name="ccCVV" id="ccCVV"
+                                                                                value="<%= pizzaOrder?.ccCVV || '' %>" />
+                                                                            <% if (errors && errors.ccCVV) { %>
+                                                                                <div class="validationError">
+                                                                                    <%= errors.ccCVV %>
+                                                                                </div>
+                                                                                <% } %>
+                                                                                    <br /><br />
+                                                                                    <input type="submit"
+                                                                                        value="Submit Order" />
+        </form>
+    </div>
+</body>
+
+</html>
